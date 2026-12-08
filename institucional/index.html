@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=inst1">
-  <link rel="stylesheet" href="/institucional/institucional.css?v=cine48">
+  <link rel="stylesheet" href="/institucional/institucional.css?v=cine51">
 </head>
 <body class="cine">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -127,11 +127,12 @@
           <li><strong>IA PhD Lab</strong><span>Produzimos conhecimento.</span></li>
           <li><strong>IA PhD Negócios</strong><span>Transformamos organizações.</span></li>
         </ul>
-        <article class="cine-nucleus">
+        <article class="cine-nucleus is-min">
           <img src="/midia/eco-pesquisa.png" alt="Instrumento metálico com antena e anel científico." width="1024" height="1024">
           <div>
             <h3>Pesquisa e Inovação</h3>
-            <ul>
+            <button type="button" class="cine-fold" aria-expanded="false" aria-controls="eco-pesquisa">Maximizar</button>
+            <ul id="eco-pesquisa" hidden>
               <li><a href="#lab-pesquisa">Pesquisa</a></li>
               <li><a href="#lab-inteligencia">Inteligência estratégica</a></li>
               <li><a href="#lab-modelagem">Modelagem</a></li>
@@ -141,10 +142,12 @@
           </div>
         </article>
         <div class="cine-fronts">
-          <article class="cine-front" id="academy">
+          <article class="cine-front is-min" id="academy">
             <img src="/midia/eco-academia.png" alt="Placas metálicas empilhadas, o objeto da Academia." width="1024" height="1024">
             <p class="cine-front-name">IA PhD Academia</p>
             <h3>Transformamos profissionais.</h3>
+            <button type="button" class="cine-fold" aria-expanded="false" aria-controls="eco-academia">Maximizar</button>
+            <div class="cine-fold-body" id="eco-academia" hidden>
             <p>Educação executiva para trabalhar com, construir, coordenar e liderar Funcionários Agênticos.</p>
             <ul>
               <li><a href="/institucional/palestras/">Palestras Agênticas</a></li>
@@ -155,11 +158,14 @@
               <li><a href="#continuada">Educação continuada</a></li>
             </ul>
             <a class="btn btn-solid" href="#jornada">Conheça a Academia</a>
+            </div>
           </article>
-          <article class="cine-front">
+          <article class="cine-front is-min">
             <img src="/midia/eco-negocios.png" alt="Três barras metálicas ascendentes, o objeto de Negócios." width="1024" height="1024">
             <p class="cine-front-name">IA PhD Negócios</p>
             <h3>Transformamos organizações.</h3>
+            <button type="button" class="cine-fold" aria-expanded="false" aria-controls="eco-negocios">Maximizar</button>
+            <div class="cine-fold-body" id="eco-negocios" hidden>
             <p>Incorporamos capacidades agênticas à operação e engenhamos novas arquiteturas de trabalho.</p>
             <ul>
               <li><a href="/para-a-empresa/">Educação In Company</a></li>
@@ -170,6 +176,7 @@
               <li><a href="#negocios">Implantação e Evolução</a></li>
             </ul>
             <a class="btn btn-solid" href="#negocios">Conheça a Negócios</a>
+            </div>
           </article>
         </div>
         <div class="cine-eco-loop">
@@ -479,7 +486,7 @@
     <section class="band" id="pilares" aria-labelledby="titulo-pilares">
       <div class="container cine-pilares">
         <p class="cine-index"><span>08</span> Nossos fundamentos</p>
-        <h2 id="titulo-pilares">A engenharia por trás da transformação.</h2>
+        <h2 id="titulo-pilares">A engenharia por trás<span>da transformação.</span></h2>
         <p class="cine-pillar-lead">Transformar o trabalho e os negócios na Era Agêntica exige mais do que incorporar novas tecnologias.</p>
         <p class="cine-pillar-lead">Exige desenvolver profissionais, engenhar capacidades agênticas, estruturar conhecimentos, repensar o trabalho, construir novas arquiteturas organizacionais e explorar novas possibilidades de geração de valor.</p>
         <p class="cine-pillar-lead">Os pilares de Engenharia da IA PhD integram esses conhecimentos e sustentam nossas metodologias de educação executiva e transformação organizacional.</p>
@@ -595,7 +602,7 @@
             <p class="cine-case-stage">Desde a origem</p>
           </article>
         </div>
-        <p class="cine-pra-end"><span>Transformamos profissionais.</span><span>Engenhamos capacidades.</span><span>Construímos novas arquiteturas de trabalho.</span><span>Transformamos organizações.</span></p>
+        <p class="cine-pra-end">Transformamos profissionais.<span>Engenhamos capacidades.</span><span>Construímos novas arquiteturas de trabalho.</span><span>Transformamos organizações.</span></p>
       </div>
     </section>
 
@@ -711,6 +718,6 @@
     </svg>
     <span>WhatsApp</span>
   </a>
-  <script src="/institucional/copiar-card.js?v=mundo6"></script>
+  <script src="/institucional/copiar-card.js?v=eco1"></script>
 </body>
 </html>

@@ -347,5 +347,17 @@
     ctx.arcTo(x, y, x + largura, y, raio);
     ctx.closePath();
   }
+
+  document.querySelectorAll("#ecossistema .cine-fold").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      var aberto = botao.getAttribute("aria-expanded") === "true";
+      var painel = document.getElementById(botao.getAttribute("aria-controls"));
+      var cartao = botao.closest("article");
+      botao.setAttribute("aria-expanded", aberto ? "false" : "true");
+      botao.textContent = aberto ? "Maximizar" : "Minimizar";
+      if (painel) painel.hidden = aberto;
+      if (cartao) cartao.classList.toggle("is-min", aberto);
+    });
+  });
 })();
 

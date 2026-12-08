@@ -894,6 +894,11 @@ body.cine #pilares h2 {
   line-height: 1.05;
 }
 
+body.cine #pilares h2 span {
+  display: block;
+  color: #FF8200;
+}
+
 body.cine .cine-pillar-lead {
   max-width: 42em;
   margin: 16px auto 0;
@@ -1057,8 +1062,49 @@ body.cine .cine-nucleus h3 {
 
 body.cine .cine-fronts {
   display: grid;
+  align-items: start;
   gap: 18px;
   margin-top: 18px;
+}
+
+body.cine .cine-fold {
+  align-self: center;
+  margin: 16px 0 0;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 130, 0, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #FF8200;
+  font-family: Inter, var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+body.cine .cine-fold:hover {
+  background: #FF8200;
+  color: #171717;
+}
+
+body.cine .cine-nucleus.is-min,
+body.cine .cine-front.is-min { padding-bottom: 20px; }
+
+body.cine .cine-fold-body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+body.cine .cine-fold-body[hidden] { display: none; }
+
+body.cine .cine-fold-body > p {
+  margin: 12px 0 0;
+  color: #C5C5C5;
+  font-family: Inter, var(--sans);
+  font-size: 1.02rem;
+  line-height: 1.5;
 }
 
 body.cine .cine-front {
@@ -1252,7 +1298,10 @@ body.cine #jornada h2 {
   line-height: 1.02;
 }
 
-body.cine #jornada h2 span { display: block; }
+body.cine #jornada h2 span {
+  display: block;
+  color: #FF8200;
+}
 
 body.cine .cine-acad-lead {
   max-width: 36em;
@@ -2288,9 +2337,11 @@ body.cine .cine-pra-end {
   line-height: 1.35;
 }
 
-body.cine .cine-pra-end span { display: inline; }
-
-body.cine .cine-pra-end span + span { margin-left: 0.35em; }
+body.cine .cine-pra-end span {
+  display: inline;
+  margin-left: 0.35em;
+  color: #FF8200;
+}
 
 body.cine #educa video {
   display: block;
