@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA PhD — Material da palestra</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root { --grafite: #171717; --papel: #F2EEE6; --laranja: #F0783C; --ink: #171717; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--grafite); color: var(--papel); }
+    body { font-family: Inter, "Segoe UI", sans-serif; }
+    .stage { height: 100vh; height: 100dvh; }
+    body.notes-on .stage { height: 62vh; height: 62dvh; }
+    .slide { display: none; position: relative; height: 100%; overflow: hidden; }
+    .slide.is-on { display: block; }
+    .slide.words { display: none; padding: 7vh 8vw 12vh; flex-direction: column; justify-content: center; }
+    .slide.words.is-on { display: flex; }
+    .kicker { margin: 0 0 12px; color: var(--laranja); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: min(15em, 100%); font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: clamp(2rem, 4.6vw, 4rem); letter-spacing: -0.04em; line-height: 1.05; }
+    .lead, .lines p { max-width: min(20em, 100%); margin: 18px 0 0; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.4; }
+    .lines p { margin-top: 10px; }
+    .principles { display: grid; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; max-width: min(44rem, 100%); }
+    .principles li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 12px; min-width: 0; padding-top: 8px; border-top: 1px solid rgba(242,238,230,.18); }
+    .principles strong { font-family: "Space Grotesk", sans-serif; font-weight: 500; }
+    .hero-figure { position: absolute; right: 4vw; bottom: 64px; height: 78%; width: auto; object-fit: contain; }
+    .camera { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 32% 24%; transition: transform 1.15s cubic-bezier(.22,.7,.2,1); }
+    .camera img.room { width: min(94vw, 1080px); height: min(78vh, 620px); object-fit: contain; }
+    .camera .who { position: absolute; height: 52%; bottom: 72px; object-fit: contain; filter: drop-shadow(0 16px 14px rgba(0,0,0,.35)); }
+    .camera .who.bessa { right: 8%; }
+    button.who { border: 0; padding: 0; background: transparent; cursor: pointer; }
+    button.who img { height: 100%; width: auto; display: block; }
+    .historia { display: none; position: absolute; z-index: 2; left: 3%; top: 4%; width: min(34rem, 48%); max-height: 90%; overflow: auto; padding: 14px 16px 16px; border-radius: 16px; background: rgba(23,23,23,.96); color: var(--papel); }
+    .slide.is-open .historia { display: block; }
+    .camera.cena-trabalho { container-type: size; }
+    .camera.cena-trabalho .palco { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100cqw, calc(100cqh * 1024 / 364)); aspect-ratio: 1024 / 364; }
+    .camera.cena-trabalho .palco .room { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: fill; }
+    .objetos { display: none; position: absolute; inset: 0; pointer-events: none; }
+    .slide.is-objects .objetos { display: block; }
+    .marca { position: absolute; transform: translate(-50%, calc(-100% - 12px)); padding: 5px 9px; border-radius: 999px; background: var(--grafite); color: var(--papel); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; }
+    .marca i { position: absolute; left: 50%; bottom: -16px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--laranja); box-shadow: 0 0 0 4px rgba(240,120,60,.35); }
+    .historia .cargo { margin: 0; font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: clamp(1.15rem, 1.8vw, 1.5rem); letter-spacing: -0.03em; }
+    .historia .linha { margin: 4px 0 0; }
+    .historia ul { margin: 12px 0 0; padding: 0; list-style: none; }
+    .historia li { margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(242,238,230,.16); font-size: 0.95rem; line-height: 1.35; }
+    .historia .mensagem { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--laranja); font-size: 1.02rem; line-height: 1.35; }
+    .camera .who.bessinha { height: 62%; right: 5%; bottom: 64px; }
+    .slide.is-on .camera.zoom-board { transform: scale(1.65); transform-origin: 28% 20%; }
+    .slide.is-on .camera.zoom-sala { transform: scale(1.25); transform-origin: 50% 46%; }
+    .plate { position: absolute; z-index: 2; left: 5vw; top: 4vh; width: min(34rem, 46vw); max-width: min(34rem, 46vw); padding: 0; }
+    .slide.scene.is-on { display: flex; flex-direction: column; }
+    .slide.scene .plate { position: relative; left: auto; top: auto; order: -1; width: min(40rem, 90vw); max-width: min(40rem, 90vw); margin: 4vh 5vw 0; }
+    .slide.scene h1 { font-size: clamp(1.7rem, 3.4vw, 2.8rem); }
+    .slide.abertura.is-on { display: block; }
+    .slide.abertura .camera { position: absolute; inset: 0; }
+    .slide.abertura .camera img.room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .slide.abertura .plate { position: absolute; top: 3vh; left: 4vw; width: min(26rem, 40vw); max-width: min(26rem, 40vw); margin: 0; padding: 12px 14px 14px; border-radius: 16px; background: rgba(23,23,23,.62); }
+    .slide.abertura h1 { font-size: clamp(1.55rem, 2.8vw, 2.45rem); }
+    .slide.scene .camera { position: relative; inset: auto; flex: 1; min-height: 0; width: 100%; }
+    .slide.scene .camera img.room { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+    .cast { position: relative; flex: 1; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: center; justify-content: center; gap: 18px; width: 100%; padding: 2vh 4vw 9vh; }
+    .cast figure { margin: 0; text-align: center; }
+    .cast img { height: min(22vh, 200px); width: auto; object-fit: contain; }
+    .cast figcaption { margin-top: 4px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .note { display: none; }
+    #fala { display: none; height: 38vh; height: 38dvh; overflow: auto; background: var(--papel); color: var(--ink); padding: 18px 8vw 24px; font-size: 1.05rem; line-height: 1.45; }
+    body.notes-on #fala { display: block; }
+    .hud { position: fixed; right: 28px; bottom: 18px; z-index: 3; display: flex; gap: 8px; align-items: center; }
+    body.notes-on .hud { bottom: calc(38vh + 12px); bottom: calc(38dvh + 12px); }
+    .hud button, .hud span { border: 1px solid rgba(242,238,230,.28); background: rgba(23,23,23,.45); color: var(--papel); border-radius: 999px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; padding: 7px 10px; }
+    .hud button { cursor: pointer; }
+    .hud button[aria-pressed="true"] { background: var(--laranja); color: var(--grafite); border-color: var(--laranja); }
+    @media (max-width: 800px) {
+      .hero-figure { height: 42%; }
+      .plate, .slide.scene .plate, .slide.abertura .plate { position: relative; top: auto; left: auto; width: 90vw; max-width: 90vw; background: transparent; }
+      .slide.abertura.is-on { display: flex; flex-direction: column; }
+      .slide.abertura .plate { order: -1; }
+      .slide.abertura .camera { position: relative; inset: auto; flex: 1; min-height: 0; }
+      .camera .who { height: 34%; right: 4%; }
+      .historia { width: 94%; max-height: 58%; font-size: 0.92rem; }
+      .marca { font-size: 10px; }
+      .camera .who.bessinha { height: 40%; }
+      .cast { gap: 6px; padding-left: 12px; padding-right: 12px; }
+      .cast figure { flex: 0 0 calc((100% - 12px) / 3); max-width: calc((100% - 12px) / 3); }
+      .cast img { height: auto; max-height: 13vh; max-width: 100%; }
+      .cast figcaption { overflow-wrap: anywhere; }
+      .principles li { grid-template-columns: minmax(0, 1fr); }
+      .lines p, .principles span { overflow-wrap: break-word; }
+    }
+    @media (prefers-reduced-motion: reduce) { .camera { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="slide abertura">
+      <div class="camera">
+        <img class="room" src="cenas/organizacao.png" alt="">
+      </div>
+      <div class="plate">
+        <p class="kicker">Palestra principal</p>
+        <h1>Do Profissional Tradicional ao Profissional Agêntico</h1>
+        <p class="lead">Uma jornada sobre a transformação do trabalho.</p>
+      </div>
+      <p class="note">Abertura, cerca de 1 minuto. Você está na organização, de braços abertos, e a Bessinha está na plataforma. Apresente-se. Ainda não explique a sala. O episódio de Delivery Manager começa no escritório de projetos. Não prometa resultado e não anuncie formação.</p>
+    </section>
+
+    <section class="slide scene">
+      <div class="camera cena-trabalho">
+        <div class="palco">
+          <img class="room" src="cenas/sala-projetos.png" alt="">
+          <div class="objetos" id="objetos">
+            <span class="marca" style="left:58%;top:18%">Indicadores<i></i></span>
+            <span class="marca" style="left:41%;top:20%">Demandas<i></i></span>
+            <span class="marca" style="left:78%;top:36%">Problemas<i></i></span>
+            <span class="marca" style="left:40%;top:42%">Documentos<i></i></span>
+            <span class="marca" style="left:46%;top:40%">Reuniões<i></i></span>
+            <span class="marca" style="left:32%;top:70%">E-mails<i></i></span>
+            <span class="marca" style="left:40%;top:68%">Mensagens<i></i></span>
+          </div>
+        </div>
+        <button type="button" class="who bessa" aria-expanded="false" aria-controls="historia">
+          <img src="cenas/bessa-apontando.png" alt="Bruno Bessa">
+        </button>
+        <div class="historia" id="historia">
+          <p class="kicker">Apresentação da história</p>
+          <p class="cargo">Delivery Manager</p>
+          <p class="linha">Strategic Software Products &amp; Projects</p>
+          <p class="linha">de uma multinacional</p>
+          <ul>
+            <li>Minha atuação como Delivery Manager em uma multinacional.</li>
+            <li>Responsabilidade pela entrega de projetos e produtos de software.</li>
+            <li>Gestão de equipes, clientes e stakeholders.</li>
+            <li>Gestão de riscos, prazos, qualidade e resultados.</li>
+            <li>Atuação simultânea nos níveis operacional, tático e estratégico.</li>
+          </ul>
+          <p class="kicker">Mensagem central</p>
+          <p class="mensagem">Eu era um profissional qualificado, experiente, cercado de tecnologia, mas trabalhava dentro de uma arquitetura tradicional de trabalho.</p>
+        </div>
+      </div>
+      <div class="plate">
+        <p class="kicker">Momento 01 · Identificação</p>
+        <h1>Eu era um Profissional Tradicional.</h1>
+      </div>
+      <p class="note">Primeiro clique: a sua história. Segundo clique: os objetos da sala. Indicadores no quadro do dashboard. Demandas no quadro de sprint. Problemas no trecho vermelho do plano. Documentos nos papéis da mesa grande. Reuniões nas cadeiras dessa mesa. E-mails nos monitores das bancadas. Mensagens no monitor da bancada ao lado. Terceiro clique fecha. Cerca de 4 minutos.</p>
+    </section>
+
+    <section class="slide scene">
+      <div class="camera zoom-board">
+        <img class="room" src="cenas/sala-projetos.png" alt="">
+      </div>
+      <div class="plate">
+        <p class="kicker">Momento 01</p>
+        <h1>O trabalho estava nos quadros.</h1>
+        <p class="lead">Prazo, sprint, indicador e plano. Tudo dependia de alguém conduzir.</p>
+      </div>
+      <p class="note">A câmera aproxima o timeline, o sprint e o dashboard. Fale a partir dos quadros: o que você acompanhava todo dia. Cerca de 2 minutos. Não leia o inglês dos cartazes como conteúdo da palestra. Transição: em volta desse trabalho havia pessoas e áreas.</p>
+    </section>
+
+    <section class="slide scene">
+      <div class="plate">
+        <p class="kicker">Momento 01 · Equipes</p>
+        <h1>O trabalho passava por pessoas e áreas.</h1>
+      </div>
+      <div class="cast">
+        <figure><img src="cenas/avatar-projetos.png" alt=""><figcaption>Projetos</figcaption></figure>
+        <figure><img src="cenas/avatar-pessoas.png" alt=""><figcaption>Pessoas</figcaption></figure>
+        <figure><img src="cenas/avatar-comercial.png" alt=""><figcaption>Comercial</figcaption></figure>
+        <figure><img src="cenas/avatar-financeiro.png" alt=""><figcaption>Financeiro</figcaption></figure>
+        <figure><img src="cenas/avatar-juridico.png" alt=""><figcaption>Jurídico</figcaption></figure>
+        <figure><img src="cenas/avatar-tecnologia.png" alt=""><figcaption>Tecnologia</figcaption></figure>
+        <figure><img src="cenas/avatar-lideranca.png" alt=""><figcaption>Liderança</figcaption></figure>
+      </div>
+      <p class="note">Estes avatares são as profissões ao redor do trabalho tradicional. Não são Funcionários Agênticos. A Bessinha ainda não entra como capacidade de trabalho. Nomeie equipes, clientes e liderança. Cerca de 1 minuto. As salas de administrativo, pessoas, jurídico, operações e financeiro estão na pasta cenas, prontas para uma aproximação quando você quiser entrar numa área.</p>
+    </section>
+
+    <section class="slide scene">
+      <div class="camera">
+        <img class="room" src="cenas/sala-projetos.png" alt="">
+        <img class="who bessa" src="cenas/bessa-cruzado.png" alt="">
+      </div>
+      <div class="plate">
+        <p class="kicker">01 · Identificação</p>
+        <h1>O custo invisível do trabalho.</h1>
+        <p class="lead">Executar tudo pessoalmente parece controle.</p>
+      </div>
+      <p class="note">Feche a identificação em cerca de 2 minutos. O custo aparece como atenção dividida, fila de revisão e decisão que só uma pessoa pode tomar. Se o trabalho para quando a pessoa para, ela ainda está neste ponto. Transição: a inteligência artificial entrou primeiro como conversa.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">02 · Descoberta</p>
+      <h1>Eu passei a interagir com a IA.</h1>
+      <div class="lines">
+        <p>Um assistente responde a uma pergunta.</p>
+        <p>Isso amplia a capacidade de compreender e analisar.</p>
+        <p>Ainda não muda quem executa o trabalho.</p>
+      </div>
+      <p class="note">Cerca de 4 minutos. Chats das Big Techs. Fique pouco tempo nas marcas. Um assistente responde; uma automação cumpre uma sequência; uma capacidade agêntica adapta parte da sequência. Neste slide, só o assistente. Transição: responder não é alcançar um objetivo.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">03 · Descoberta</p>
+      <h1>Eu passei a experimentar a delegação.</h1>
+      <div class="lines">
+        <p>Um agente de IA seleciona ações para alcançar um objetivo, dentro de limites.</p>
+        <p>A execução deixa de ser só minha. A responsabilidade continua minha.</p>
+      </div>
+      <p class="note">Cerca de 4 minutos. Agentes dentro das Big Techs, sem aula de configuração. Delegação é transferência autorizada da execução, sem eliminar a responsabilidade humana. Transição: delegar na plataforma de outro não é ter a própria infraestrutura.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">04 · Incorporação</p>
+      <h1>Eu tomei decisões de infraestrutura.</h1>
+      <p class="lead">A tecnologia precisa servir ao trabalho.</p>
+      <ul class="principles">
+        <li><strong>Abertura</strong><span>Soluções e interfaces acessíveis.</span></li>
+        <li><strong>Portabilidade</strong><span>Conhecimentos e configurações que podem ser transportados.</span></li>
+        <li><strong>Interoperabilidade</strong><span>Capacidades de sistemas diferentes integradas.</span></li>
+        <li><strong>Customização</strong><span>A tecnologia se adequa ao trabalho.</span></li>
+        <li><strong>Soberania</strong><span>Controle sobre decisões, dados e arquitetura.</span></li>
+        <li><strong>Evolução</strong><span>Componentes e práticas mudam com a evidência.</span></li>
+      </ul>
+      <p class="note">Cerca de 5 minutos. O BoK registra estes seis princípios. Não nomeie outros dois. Uma frase cada, como no slide. A IA PhD é agnóstica à tecnologia. Não ensine instalação. Transição: a decisão virou uma sala.</p>
+    </section>
+
+    <section class="slide scene">
+      <div class="camera zoom-sala">
+        <img class="room" src="cenas/sala-comando.png" alt="">
+      </div>
+      <div class="plate">
+        <p class="kicker">05 · Incorporação</p>
+        <h1>Eu construí minha Infraestrutura Agêntica.</h1>
+        <p class="lead">A sala sustenta energia, acesso, permissões, ferramentas e continuidade.</p>
+      </div>
+      <p class="note">Cerca de 4 minutos. A Sala de Comando e Controle não é um computador nem uma assinatura de IA. Ela permite observar, agir, verificar e reportar. Não mostre instalação. Transição: com essa sala, foi possível incorporar uma capacidade com contexto, papel e limites.</p>
+    </section>
+
+    <section class="slide">
+      <div class="plate">
+        <p class="kicker">06 · Incorporação</p>
+        <h1>Eu incorporei uma Chief of Staff Agêntica.</h1>
+        <p class="lead">Ela apoia a coordenação do meu trabalho, dentro do que eu autorizo.</p>
+      </div>
+      <img class="hero-figure" src="cenas/bessinha.png" alt="">
+      <p class="note">Cerca de 4 minutos antes da demonstração. Ela conhece contexto, responsabilidades, acordos e prioridades. A visão é que todo profissional poderá ter a sua. Você permanece no direcionamento e nas decisões. Se citar o Protocolo Gênesis, uma frase: é o início da parametrização, por identidade, papel e conhecimento. Não explique o protocolo. Transição: o nome dessa referência na IA PhD é Bessinha.</p>
+    </section>
+
+    <section class="slide scene">
+      <div class="camera">
+        <img class="room" src="cenas/sala-comando.png" alt="">
+        <img class="who bessinha" src="cenas/bessinha.png" alt="">
+      </div>
+      <div class="plate">
+        <p class="kicker">06 e 07 · Demonstração</p>
+        <h1>Bessinha.</h1>
+        <p class="lead">Uma capacidade em atuação no trabalho executivo.</p>
+      </div>
+      <p class="note">Deixa da demonstração, cerca de 4 minutos. Saia deste slide e mostre a Bessinha real: uma demanda, o contexto que ela recupera, o que ela faz e o que volta para você decidir. Não presuma implantadas a gestão de projetos, a memória executiva, o feed de decisões, a sincronização, a delegação dinâmica nem os relatórios de evidências. Mostre o que está em uso.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">07 · Transformação</p>
+      <h1>Eu me tornei um Profissional Agêntico.</h1>
+      <div class="lines">
+        <p>Incorporar, direcionar e supervisionar capacidades agênticas.</p>
+        <p>O discernimento e a responsabilidade continuam humanos.</p>
+      </div>
+      <p class="note">Cerca de 4 minutos. A passagem vai de executar pessoalmente todas as atividades a definir intenções, delegar, acompanhar evidências e decidir. Se nomear a jornada: Agentic Core é a mentalidade e a primeira Chief of Staff; Agentic Practitioner é delegar e avaliar no trabalho real. Sem oferta.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">07 · Transformação</p>
+      <h1>Da execução ao direcionamento.</h1>
+      <div class="lines">
+        <p>Menos esforço no que pode ser delegado.</p>
+        <p>Mais atenção a objetivo, decisão e resultado.</p>
+        <p>A entrega vale quando é verificada.</p>
+      </div>
+      <p class="note">Cerca de 3 minutos. Velocidade não é produtividade. A verificação olha entregas aceitas, tempo humano e a capacidade de explicar o fluxo. Transição: o passo seguinte constrói capacidades especializadas.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">08 · Transformação</p>
+      <h1>Eu comecei a construir Funcionários Agênticos especializados.</h1>
+      <div class="lines">
+        <p>Uma capacidade de trabalho parametrizada para um contexto, com papel, conhecimento, ferramentas, memória e limites.</p>
+        <p>A expressão não cria um empregado nem transfere responsabilidade jurídica.</p>
+      </div>
+      <p class="note">Cerca de 5 minutos. Os avatares de projetos, pessoas, clientes, indicadores, acordos, sistemas e liderança que a sala viu no início são profissões humanas. Funcionário Agêntico é outra coisa: capacidade parametrizada, governada e supervisionada. Agentic Builder nomeia esta etapa. Não ensine a parametrização.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">09 · Transformação</p>
+      <h1>Eu comecei a engenhar novas arquiteturas de trabalho.</h1>
+      <div class="lines">
+        <p>Pessoas, conhecimento, responsabilidades, processos e controles organizados para gerar valor.</p>
+        <p>O objeto é o trabalho. A ferramenta materializa.</p>
+      </div>
+      <p class="note">Cerca de 5 minutos. Engenhar não é reduzir pessoas a componentes de software. Uma Organização Agêntica não é simplesmente uma empresa que usa IA. Agentic Work Architect nomeia a etapa. Não desenhe o organograma inteiro.</p>
+    </section>
+
+    <section class="slide">
+      <div class="plate">
+        <p class="kicker">10 · Liderança</p>
+        <h1>Eu passei a liderar uma força de trabalho híbrida.</h1>
+        <p class="lead">Profissionais e Funcionários Agênticos atuam juntos. Autonomia não é autoridade.</p>
+      </div>
+      <img class="hero-figure" src="cenas/avatar-lideranca.png" alt="">
+      <p class="note">Cerca de 4 minutos. Liderar é direcionar, delegar com limites, supervisionar e avaliar. A responsabilidade humana permanece. Agentic Leader, uma vez, sem grade de curso. O avatar da bússola representa a liderança humana, não um Funcionário Agêntico.</p>
+    </section>
+
+    <section class="slide words">
+      <p class="kicker">Encerramento</p>
+      <h1>Adotar IA é só o começo.</h1>
+      <p class="lead">O passo seguinte é engenhar uma nova arquitetura de trabalho, em que profissionais e Funcionários Agênticos atuam juntos e evoluem juntos.</p>
+      <p class="note">Cerca de 2 minutos. Esta é a tese central do BoK. Diga a frase e sustente um instante. Não abra preço, turma nem inscrição.</p>
+    </section>
+
+    <section class="slide">
+      <div class="plate">
+        <p class="kicker">IA PhD</p>
+        <h1>O futuro próximo do trabalho e dos negócios.</h1>
+        <p class="lead">Engenhando a Nova Arquitetura do Trabalho e dos Negócios.</p>
+      </div>
+      <img class="hero-figure" src="cenas/bessa-aberto.png" alt="">
+      <p class="note">Cerca de 1 minuto. Agradeça. Se perguntarem por formação, a palestra desperta a consciência e as formações desenvolvem a competência. Não improvise oferta nem resultado garantido.</p>
+    </section>
+  </div>
+  <aside id="fala" aria-live="polite"></aside>
+  <div class="hud">
+    <span id="count">01 / 18</span>
+    <button type="button" id="fala-btn" aria-pressed="false">Fala (N)</button>
+    <button type="button" id="full-btn">Tela cheia</button>
+  </div>
+  <script>
+    (function () {
+      var slides = [].slice.call(document.querySelectorAll(".slide"));
+      var fala = document.getElementById("fala");
+      var count = document.getElementById("count");
+      var falaBtn = document.getElementById("fala-btn");
+      var i = 0;
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      function show(n) {
+        i = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach(function (slide, index) {
+          slide.classList.toggle("is-on", index === i);
+          slide.classList.remove("is-open");
+          slide.classList.remove("is-objects");
+          slide.dataset.modo = "";
+          var pessoa = slide.querySelector("button.who.bessa");
+          if (pessoa) pessoa.setAttribute("aria-expanded", "false");
+        });
+        count.textContent = pad(i + 1) + " / " + pad(slides.length);
+        var note = slides[i].querySelector(".note");
+        fala.textContent = note ? note.textContent : "";
+        if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+      }
+      function toggleNotes() {
+        var on = document.body.classList.toggle("notes-on");
+        falaBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      document.addEventListener("keydown", function (event) {
+        var key = event.key;
+        if (key === "ArrowRight" || key === "ArrowDown" || key === "PageDown" || key === " ") { event.preventDefault(); show(i + 1); }
+        else if (key === "ArrowLeft" || key === "ArrowUp" || key === "PageUp") { event.preventDefault(); show(i - 1); }
+        else if (key === "Home") show(0);
+        else if (key === "End") show(slides.length - 1);
+        else if (key === "n" || key === "N") toggleNotes();
+        else if (key === "f" || key === "F") {
+          if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+          else document.exitFullscreen();
+        }
+      });
+      var pessoa = document.querySelector(".who.bessa");
+      if (pessoa) {
+        pessoa.addEventListener("click", function () {
+          var slide = pessoa.closest(".slide");
+          var modo = slide.dataset.modo || "";
+          if (modo === "") {
+            slide.dataset.modo = "historia";
+            slide.classList.add("is-open");
+            slide.classList.remove("is-objects");
+          } else if (modo === "historia") {
+            slide.dataset.modo = "objetos";
+            slide.classList.remove("is-open");
+            slide.classList.add("is-objects");
+          } else {
+            slide.dataset.modo = "";
+            slide.classList.remove("is-open");
+            slide.classList.remove("is-objects");
+          }
+          pessoa.setAttribute("aria-expanded", slide.dataset.modo ? "true" : "false");
+        });
+      }
+      falaBtn.addEventListener("click", toggleNotes);
+      document.getElementById("full-btn").addEventListener("click", function () {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      });
+      window.addEventListener("hashchange", function () {
+        var start = parseInt(location.hash.replace("#", ""), 10);
+        if (start) show(start - 1);
+      });
+      var start = parseInt(location.hash.replace("#", ""), 10);
+      show(start ? start - 1 : 0);
+    })();
+  </script>
+</body>
+</html>

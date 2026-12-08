@@ -1,0 +1,224 @@
+.pl-hero { padding: 72px 0 64px; }
+
+.pl-title {
+  max-width: 14em;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.pl-sub {
+  max-width: 18em;
+  margin: 18px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.pl-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pl-facts li {
+  padding: 6px 10px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  color: var(--papel);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.pl-trio,
+.pl-diffs,
+.pl-events {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pl-trio article,
+.pl-diff,
+.pl-event {
+  padding: 18px 18px 16px;
+  border-radius: 16px;
+  background: #faf8f4;
+  border: 1px solid var(--line-light);
+  color: var(--ink);
+}
+
+.pl-trio h3,
+.pl-diff h3,
+.pl-talk h3 {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.pl-trio p,
+.pl-diff p,
+.pl-talk p,
+.pl-meta p { margin: 0; color: var(--muted-light); }
+
+.pl-sign {
+  margin: 28px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.pl-talk {
+  margin-top: 18px;
+  padding: 28px 24px 24px;
+  border-radius: 22px;
+  background: #faf8f4;
+  border: 1px solid var(--line-light);
+  color: var(--ink);
+}
+
+.pl-talk .ip-num { margin-bottom: 8px; }
+
+.pl-talk h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+
+.pl-lead {
+  margin: 8px 0 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pl-meta {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.pl-meta h4 {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grafite);
+}
+
+.pl-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 22px;
+  border-radius: 22px;
+  background: #faf8f4;
+  border: 1px solid var(--line-light);
+}
+
+.pl-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--grafite);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pl-form input,
+.pl-form select,
+.pl-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-light);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pl-form textarea { min-height: 120px; resize: vertical; }
+
+.pl-form .ip-actions { margin-top: 4px; }
+
+.pl-status {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pl-note {
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 0.92rem;
+}
+
+.pl-copy {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line-light);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pl-who {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.pl-who img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.pl-table-wrap { margin-top: 28px; overflow-x: auto; }
+
+.band-paper .ip-kicker,
+.pl-talk .ip-num,
+.pl-trio .ip-num {
+  color: var(--grafite);
+}
+
+@media (min-width: 800px) {
+  .pl-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-diffs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-events { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pl-meta { grid-template-columns: 1fr 1fr; }
+  .pl-who { grid-template-columns: 280px minmax(0, 1fr); }
+  .pl-who img { height: 360px; }
+  .pl-form { grid-template-columns: 1fr 1fr; }
+  .pl-form label:nth-child(n + 7),
+  .pl-form .ip-actions,
+  .pl-form .pl-status,
+  .pl-form .pl-copy,
+  .pl-form .pl-note { grid-column: 1 / -1; }
+}
