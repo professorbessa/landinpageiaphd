@@ -1,0 +1,624 @@
+/* Visual do Agentic Core alinhado à página institucional. Só vale com body.cine.curriculo. */
+
+body.cine.curriculo {
+  background: #0B0B0D;
+  color: #F5F5F5;
+}
+
+body.cine.curriculo .container {
+  width: min(1440px, calc(100% - 48px));
+}
+
+body.cine.curriculo main > .band,
+body.cine.curriculo main > .band-paper,
+body.cine.curriculo main > .band-dark {
+  padding: 88px 0;
+  color: #F5F5F5;
+  text-align: center;
+  background: #121316;
+}
+
+body.cine.curriculo main > .band:nth-child(even) {
+  background: #0B0B0D;
+}
+
+body.cine.curriculo .pl-hero {
+  padding: 56px 0 80px;
+  background:
+    radial-gradient(ellipse 42% 38% at 50% 12%, rgba(255, 130, 0, 0.16), transparent 68%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255, 173, 50, 0.06), transparent 70%),
+    #121316;
+}
+
+body.cine.curriculo .curriculo-orb {
+  width: min(280px, 70%);
+  height: auto;
+  margin: 0 auto 4px;
+}
+
+body.cine.curriculo .ip-kicker,
+body.cine.curriculo .index {
+  margin: 0 0 16px;
+  color: rgba(245, 245, 245, 0.62);
+  font-family: Inter, var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.cine.curriculo .ip-kicker { color: #FF8200; }
+
+body.cine.curriculo .index::before {
+  background: #FF8200;
+}
+
+body.cine.curriculo main h1,
+body.cine.curriculo main h2,
+body.cine.curriculo main h3 {
+  color: #F5F5F5;
+  font-family: Montserrat, var(--sans);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+body.cine.curriculo main h2 {
+  max-width: 16em;
+  margin-inline: auto;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+}
+
+body.cine.curriculo main h3 {
+  margin: 28px auto 8px;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+body.cine.curriculo .pl-title {
+  max-width: 12em;
+  margin: 8px auto 0;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+}
+
+body.cine.curriculo .pl-sub,
+body.cine.curriculo .ip-thesis {
+  max-width: 18em;
+  margin: 16px auto 0;
+  color: #FF8200;
+  font-family: Montserrat, var(--sans);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+body.cine.curriculo .ip-lead,
+body.cine.curriculo .body,
+body.cine.curriculo .body-intro,
+body.cine.curriculo .pf-diff,
+body.cine.curriculo .pl-talk p {
+  color: rgba(245, 245, 245, 0.78);
+  font-family: Inter, var(--sans);
+}
+
+body.cine.curriculo .ip-lead,
+body.cine.curriculo .body,
+body.cine.curriculo .body-intro,
+body.cine.curriculo .pf-diff {
+  max-width: 42em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.cine.curriculo .ip-lead { margin-top: 22px; font-size: 1.12rem; }
+
+body.cine.curriculo .pl-facts {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+body.cine.curriculo .pl-facts li {
+  border-color: rgba(245, 245, 245, 0.2);
+  border-radius: 999px;
+  color: #F5F5F5;
+  font-family: Inter, var(--sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.cine.curriculo .ip-actions { justify-content: center; }
+
+body.cine.curriculo .btn {
+  border-radius: 12px;
+  font-family: Inter, var(--sans);
+  font-weight: 600;
+}
+
+body.cine.curriculo .btn-solid {
+  background: #FF8200;
+  color: #171717;
+}
+
+body.cine.curriculo .btn-solid:hover { background: #E07400; }
+
+body.cine.curriculo .btn-ghost,
+body.cine.curriculo .ip-btn-ink {
+  color: #F5F5F5;
+  border-color: rgba(245, 245, 245, 0.32);
+}
+
+body.cine.curriculo .btn-ghost:hover,
+body.cine.curriculo .ip-btn-ink:hover { border-color: #FF8200; }
+
+body.cine.curriculo .text-link { color: #FF8200; }
+
+body.cine.curriculo .pl-trio,
+body.cine.curriculo .pl-diffs,
+body.cine.curriculo .pf-moves,
+body.cine.curriculo .pf-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+body.cine.curriculo .pl-diff,
+body.cine.curriculo .pl-trio article,
+body.cine.curriculo .pf-move,
+body.cine.curriculo .pf-step {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  max-width: 520px;
+  padding: 22px 18px 20px;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #23262c 0%, #15171b 100%);
+  border: 1px solid rgba(191, 195, 203, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.cine.curriculo .pl-diff:hover,
+body.cine.curriculo .pl-trio article:hover,
+body.cine.curriculo .pf-move:hover,
+body.cine.curriculo .pf-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 130, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 40px rgba(0, 0, 0, 0.36);
+}
+
+body.cine.curriculo .pl-diff h3,
+body.cine.curriculo .pl-trio h3,
+body.cine.curriculo .pf-move h3,
+body.cine.curriculo .pf-step h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+body.cine.curriculo .pl-diff p,
+body.cine.curriculo .pl-trio p,
+body.cine.curriculo .pf-move p,
+body.cine.curriculo .pf-step p {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.74);
+  font-family: Inter, var(--sans);
+}
+
+body.cine.curriculo .ip-num {
+  margin: 0 0 10px;
+  font-family: Inter, var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.cine.curriculo .pl-lead {
+  margin-top: 10px;
+  font-family: Montserrat, var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+body.cine.curriculo p.ip-kicker,
+body.cine.curriculo p.pl-sub,
+body.cine.curriculo h2.ip-thesis,
+body.cine.curriculo p.ip-num,
+body.cine.curriculo .pl-diff p.ip-num,
+body.cine.curriculo .pl-trio p.ip-num,
+body.cine.curriculo .pl-talk p.ip-num,
+body.cine.curriculo .pf-move p.ip-num,
+body.cine.curriculo .pf-step p.ip-num,
+body.cine.curriculo p.pl-lead,
+body.cine.curriculo p#core-progress {
+  color: #FF8200;
+}
+
+body.cine.curriculo .pl-diff .pl-lead,
+body.cine.curriculo .pl-trio .pl-lead,
+body.cine.curriculo .pf-move .pl-lead {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+body.cine.curriculo .pl-talk {
+  margin-top: 22px;
+  padding: 28px 22px 24px;
+  border-radius: 22px;
+  text-align: center;
+  background: linear-gradient(180deg, #1c1e23 0%, #141518 100%);
+  border: 1px solid rgba(191, 195, 203, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body.cine.curriculo .pl-talk h3 {
+  max-width: 22em;
+  margin: 0 auto 8px;
+  text-align: center;
+}
+
+body.cine.curriculo .pl-talk > p,
+body.cine.curriculo .pl-talk .pl-lead,
+body.cine.curriculo .pl-talk .body {
+  max-width: 42em;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+body.cine.curriculo .pl-table-wrap {
+  margin-top: 22px;
+  overflow-x: auto;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid rgba(191, 195, 203, 0.16);
+  background: #202126;
+}
+
+body.cine.curriculo .ip-table {
+  min-width: 560px;
+  background: transparent;
+  color: #F5F5F5;
+  border-radius: 0;
+}
+
+body.cine.curriculo .ip-table th,
+body.cine.curriculo .ip-table td {
+  border-bottom-color: rgba(191, 195, 203, 0.14);
+  font-family: Inter, var(--sans);
+}
+
+body.cine.curriculo .ip-table thead th {
+  color: #BFC3CB;
+  font-family: Inter, var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+body.cine.curriculo .ip-table td { color: rgba(245, 245, 245, 0.82); font-weight: 400; }
+body.cine.curriculo .ip-table td:first-child { color: #F5F5F5; font-weight: 600; }
+
+body.cine.curriculo p.pl-sign,
+body.cine.curriculo h3.pl-sign {
+  max-width: 22em;
+  margin: 36px auto 0;
+  color: #F5F5F5;
+  font-family: Montserrat, var(--sans);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+body.cine.curriculo .ip-list {
+  max-width: 40em;
+  margin: 28px auto 0;
+  text-align: center;
+}
+
+body.cine.curriculo .ip-list li {
+  padding-left: 0;
+  color: rgba(245, 245, 245, 0.82);
+}
+
+body.cine.curriculo .ip-list li::before {
+  position: static;
+  display: inline-block;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: #FF8200;
+}
+
+body.cine.curriculo #core-check {
+  text-align: left;
+}
+
+body.cine.curriculo #core-progress {
+  margin-top: 8px;
+  color: #FF8200;
+  font-family: Montserrat, var(--sans);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+body.cine.curriculo #core-check {
+  max-width: 40em;
+  margin: 22px auto 0;
+  padding: 8px;
+  text-align: left;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #23262c 0%, #15171b 100%);
+  border: 1px solid rgba(191, 195, 203, 0.16);
+}
+
+body.cine.curriculo #core-check li {
+  margin: 0;
+  padding: 0;
+}
+
+body.cine.curriculo #core-check li::before { display: none; }
+
+body.cine.curriculo #core-check label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  color: #F5F5F5;
+  font-family: Inter, var(--sans);
+  cursor: pointer;
+}
+
+body.cine.curriculo #core-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #FF8200;
+  flex: none;
+}
+
+body.cine.curriculo #core-status:empty { display: none; }
+
+body.cine.curriculo #fecho {
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 0%, rgba(255, 130, 0, 0.1), transparent 70%),
+    #0C0C0E;
+}
+
+@media (min-width: 800px) {
+  body.cine.curriculo .pl-trio article,
+  body.cine.curriculo .pf-move {
+    flex-basis: calc((100% - 32px) / 3);
+    max-width: calc((100% - 32px) / 3);
+  }
+
+  body.cine.curriculo .pl-diff,
+  body.cine.curriculo .pf-step {
+    flex-basis: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+  }
+}
+
+@media (min-width: 1100px) {
+  body.cine.curriculo .pl-diff,
+  body.cine.curriculo .pf-step {
+    flex-basis: calc((100% - 48px) / 4);
+    max-width: calc((100% - 48px) / 4);
+  }
+
+  body.cine.curriculo .pl-diff.pl-wide {
+    flex-basis: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+  }
+
+  body.cine.curriculo .ip-nav { display: flex; }
+}
+
+@media (max-width: 1099px) {
+  body.cine.curriculo .ip-nav { display: none; }
+}
+
+@media (max-width: 1199px) {
+  body.cine.curriculo .brand-sig { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cine.curriculo .pl-diff,
+  body.cine.curriculo .pl-trio article,
+  body.cine.curriculo .pf-move,
+  body.cine.curriculo .pl-talk,
+  body.cine.curriculo .pl-event,
+  body.cine.curriculo .pf-step { transition: none; }
+}
+
+body.cine.curriculo .pl-talk,
+body.cine.curriculo .pl-event {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.cine.curriculo .pl-talk:hover,
+body.cine.curriculo .pl-event:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 130, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 22px 40px rgba(0, 0, 0, 0.36);
+}
+
+body.cine.curriculo .pl-talk .ip-list {
+  width: max-content;
+  max-width: 100%;
+  text-align: left;
+}
+
+body.cine.curriculo .pl-talk .ip-list li {
+  text-align: left;
+}
+
+body.cine.curriculo .pl-talk h4.ip-num {
+  margin-top: 18px;
+}
+
+body.cine.curriculo .pl-audiences {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+body.cine.curriculo .pl-audiences h4 {
+  margin: 0 0 8px;
+  color: #FF8200;
+  font-family: Inter, var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.cine.curriculo .pl-audiences .ip-list {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+
+body.cine.curriculo .pl-meta {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+body.cine.curriculo .pl-meta h4,
+body.cine.curriculo h4.ip-num {
+  margin: 0 0 4px;
+  color: #FF8200;
+  font-family: Inter, var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.cine.curriculo .pl-events {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.cine.curriculo .pl-event {
+  flex: 1 1 180px;
+  max-width: 240px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #23262c 0%, #15171b 100%);
+  border: 1px solid rgba(191, 195, 203, 0.16);
+  color: #F5F5F5;
+  font-family: Inter, var(--sans);
+}
+
+body.cine.curriculo .pl-who {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+body.cine.curriculo .pl-who img {
+  width: min(280px, 72%);
+  height: 360px;
+  margin: 0 auto 8px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 24px;
+  border: 1px solid rgba(191, 195, 203, 0.22);
+}
+
+body.cine.curriculo .pl-form {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 22px;
+  text-align: left;
+  border-radius: 22px;
+  background: #16171b;
+  border: 1px solid rgba(191, 195, 203, 0.16);
+}
+
+body.cine.curriculo .pl-form label {
+  display: grid;
+  gap: 6px;
+  color: #BFC3CB;
+  font-family: Inter, var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.cine.curriculo .pl-form input,
+body.cine.curriculo .pl-form select,
+body.cine.curriculo .pl-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(191, 195, 203, 0.28);
+  border-radius: 12px;
+  background: #0B0B0D;
+  color: #F5F5F5;
+  font-family: Inter, var(--sans);
+  font-size: 16px;
+}
+
+body.cine.curriculo .pl-form textarea { min-height: 120px; resize: vertical; }
+
+body.cine.curriculo .pl-form input:focus,
+body.cine.curriculo .pl-form select:focus,
+body.cine.curriculo .pl-form textarea:focus {
+  outline: 2px solid #FF8200;
+  outline-offset: 1px;
+}
+
+body.cine.curriculo .pl-status,
+body.cine.curriculo .pl-note,
+body.cine.curriculo .pl-copy {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.78);
+  font-family: Inter, var(--sans);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.cine.curriculo .pl-copy {
+  padding: 16px;
+  border: 1px solid rgba(191, 195, 203, 0.2);
+  border-radius: 12px;
+  background: #0B0B0D;
+  color: #F5F5F5;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 800px) {
+  body.cine.curriculo .pl-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.cine.curriculo .pl-meta.pl-meta-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.cine.curriculo .pl-audiences { grid-template-columns: 1fr 1fr; }
+  body.cine.curriculo .pl-form { grid-template-columns: 1fr 1fr; }
+  body.cine.curriculo .pl-form label:nth-child(n + 7),
+  body.cine.curriculo .pl-form .ip-actions,
+  body.cine.curriculo .pl-form .pl-status,
+  body.cine.curriculo .pl-form .pl-copy,
+  body.cine.curriculo .pl-form .pl-note { grid-column: 1 / -1; }
+}
