@@ -12,6 +12,7 @@
     ".cine-lab-caps li",
     ".cine-cases article",
     ".cine-end-paths article",
+    ".cine-soft-layer",
     ".pl-trio article",
     ".pl-talk",
     ".pl-diff",
