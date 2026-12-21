@@ -260,6 +260,16 @@ body.cine.curriculo .pl-talk {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
+body.cine.curriculo #jornada .pl-talk {
+  margin-top: 0;
+  padding: 36px 28px 28px;
+}
+
+body.cine.curriculo #jornada .pl-talk h2 {
+  max-width: 18em;
+  margin: 0 auto 12px;
+}
+
 body.cine.curriculo .pl-talk h3 {
   max-width: 22em;
   margin: 0 auto 8px;
