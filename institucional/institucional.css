@@ -1508,6 +1508,10 @@ body.cine #jornada .text-link { color: #FF8200; }
 
 @media (min-width: 800px) {
   body.cine .cine-products-2 { grid-template-columns: 1fr 1fr; }
+  body.cine #imersoes .cine-products-2 {
+    grid-template-columns: minmax(0, 520px);
+    justify-content: center;
+  }
   body.cine .cine-products-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body.cine .cine-products-4 { grid-template-columns: 1fr 1fr; }
   body.cine .cine-product-core {
